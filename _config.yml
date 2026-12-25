@@ -1,0 +1,4 @@
+theme: minima
+title: My Notebook
+plugins:
+  - jekyll-sitemap
