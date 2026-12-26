@@ -15,19 +15,18 @@ body {
   font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--bg);
   color: var(--ink);
-  font-size: 18px;
+  font-size: 18.5px;
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Wide Modern (#5) reading column */
+/* Exact Wide Modern width (720px) */
 .wrapper {
-  max-width: 780px;
+  max-width: 720px;
   padding-right: 24px;
   padding-left: 24px;
 }
 
-/* Quiet, understated links (removes default bright blue) */
 a, a:visited {
   color: var(--ink);
   text-decoration: none;
@@ -35,11 +34,9 @@ a, a:visited {
 
 a:hover {
   color: var(--muted);
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
-/* Clean header */
+/* Clean header matching your screenshot */
 .site-header {
   border-top: none;
   border-bottom: 1px solid var(--line);
@@ -48,8 +45,8 @@ a:hover {
 }
 
 .site-title, .site-title:visited {
-  font-size: 18px;
-  font-weight: 500;
+  font-size: 17px;
+  font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--ink);
 }
@@ -61,10 +58,50 @@ a:hover {
 
 .site-nav .page-link:hover {
   color: var(--ink);
-  text-decoration: none;
 }
 
-/* Essay typography */
+/* Theme #2 Homepage Essay List (title left, date right, thin lines) */
+.essay-list {
+  list-style: none;
+  margin: 40px 0 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.essay-row {
+  border-bottom: 1px solid var(--line);
+}
+
+.essay-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding: 20px 0;
+  color: var(--ink);
+}
+
+.essay-link:hover .essay-title {
+  color: var(--muted);
+}
+
+.essay-title {
+  font-size: 18px;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.essay-date {
+  font-size: 14px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Essay Page Typography */
+.post-header {
+  margin-bottom: 32px;
+}
+
 .post-title {
   font-size: 34px;
   font-weight: 600;
@@ -82,10 +119,16 @@ a:hover {
   margin-bottom: 1.45em;
 }
 
-/* Subtle footer */
+/* Quiet minimal footer */
 .site-footer {
-  border-top: 1px solid var(--line);
+  border-top: none;
   background-color: var(--bg);
-  color: var(--muted);
-  font-size: 14px;
+  padding: 40px 0;
+}
+
+@media screen and (max-width: 600px) {
+  .essay-link {
+    flex-direction: column;
+    gap: 4px;
+  }
 }
