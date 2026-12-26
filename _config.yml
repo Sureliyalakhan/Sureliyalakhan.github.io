@@ -1,4 +1,23 @@
+title: L's Eye
+author: Lakhan Sureliya
+description: >-
+  Essays by Lakhan Sureliya on how humans think, what we overlook,
+  and the quiet illusions we live inside.
+
+url: "https://sureliyalakhan.github.io"
+baseurl: ""
+
 theme: minima
-title: L's EYE
+
+permalink: /:title/
+
 plugins:
+  - jekyll-feed
   - jekyll-sitemap
+  - jekyll-seo-tag
+
+minima:
+  date_format: "%b %-d, %Y"
+
+header_pages:
+  - about.md
