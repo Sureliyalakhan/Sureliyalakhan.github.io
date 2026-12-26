@@ -20,55 +20,63 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Exact Wide Modern width (720px) */
+/* 720px column including padding (672px of text) */
 .wrapper {
+  box-sizing: border-box;
   max-width: 720px;
   padding-right: 24px;
   padding-left: 24px;
 }
 
-a, a:visited {
-  color: var(--ink);
-  text-decoration: none;
-}
+.page-content { padding: 48px 0 80px; }
 
-a:hover {
-  color: var(--muted);
-}
+a, a:visited { color: var(--ink); text-decoration: none; }
+a:hover { color: var(--muted); text-decoration: none; }
 
-/* Clean header matching your screenshot */
+/* Header */
 .site-header {
   border-top: none;
   border-bottom: 1px solid var(--line);
-  background-color: var(--bg);
-  min-height: 64px;
+  min-height: 0;
 }
 
+.site-header .wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 22px;
+  padding-bottom: 22px;
+}
+
+/* Stops Minima's clearfix from pushing the links inward */
+.site-header .wrapper::after { display: none; }
+
 .site-title, .site-title:visited {
-  font-size: 17px;
-  font-weight: 600;
+  float: none;
+  margin: 0;
+  padding: 0;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.75;
   letter-spacing: -0.01em;
   color: var(--ink);
 }
 
-.site-nav .page-link {
-  color: var(--muted);
-  font-size: 15px;
-}
+.site-links { display: flex; gap: 24px; font-size: 14px; }
+.site-links a, .site-links a:visited { color: var(--muted); }
+.site-links a:hover, .site-links a.active { color: var(--ink); }
 
-.site-nav .page-link:hover {
-  color: var(--ink);
-}
-
-/* Theme #2 Homepage Essay List (title left, date right, thin lines) */
+/* Homepage essay list */
 .essay-list {
   list-style: none;
-  margin: 40px 0 0 0;
+  margin: 0;
   padding: 0;
   border-top: 1px solid var(--line);
 }
 
 .essay-row {
+  margin: 0;
   border-bottom: 1px solid var(--line);
 }
 
@@ -77,19 +85,10 @@ a:hover {
   justify-content: space-between;
   align-items: baseline;
   gap: 24px;
-  padding: 20px 0;
-  color: var(--ink);
+  padding: 17px 0;
 }
 
-.essay-link:hover .essay-title {
-  color: var(--muted);
-}
-
-.essay-title {
-  font-size: 18px;
-  font-weight: 500;
-  transition: color 0.15s ease;
-}
+.essay-title { font-weight: 500; }
 
 .essay-date {
   font-size: 14px;
@@ -97,38 +96,27 @@ a:hover {
   white-space: nowrap;
 }
 
-/* Essay Page Typography */
-.post-header {
-  margin-bottom: 32px;
-}
+/* Essay and About pages */
+.post-header { margin-bottom: 36px; }
 
 .post-title {
-  font-size: 34px;
+  font-size: 38px;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.25;
   margin-bottom: 10px;
 }
 
-.post-meta {
-  font-size: 14px;
-  color: var(--muted);
-}
+.post-meta { font-size: 14px; color: var(--muted); }
 
-.post-content p {
-  margin-bottom: 1.45em;
-}
+.post-content p { margin-bottom: 1.35em; }
 
-/* Quiet minimal footer */
-.site-footer {
-  border-top: none;
-  background-color: var(--bg);
-  padding: 40px 0;
+.post-content a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 @media screen and (max-width: 600px) {
-  .essay-link {
-    flex-direction: column;
-    gap: 4px;
-  }
+  .post-title { font-size: 30px; }
+  .essay-link { flex-direction: column; gap: 4px; }
 }
